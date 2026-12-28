@@ -5,7 +5,27 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "shopee-product-scraper"
 version = "1.0.0"
-description = "Resumable Shopee store product scraper with a terminal UI"
+description = "Resumable Shopee store scraper with a terminal UI, product variants, stock, images, and session reuse"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "khrisnaalakbar", email = "khrisnaalakbar159@gmail.com"},
+]
+keywords = ["shopee", "scraper", "cli", "python", "catalog"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
 requires-python = ">=3.10"
 dependencies = [
     "requests>=2.31",
@@ -15,6 +35,11 @@ dependencies = [
 
 [project.scripts]
 shopee-scraper = "shopee_scraper.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/khrisnaalakbar/shopee-products-scraper"
+Repository = "https://github.com/khrisnaalakbar/shopee-products-scraper.git"
+Issues = "https://github.com/khrisnaalakbar/shopee-products-scraper/issues"
 
 [tool.setuptools]
 packages = ["shopee_scraper"]

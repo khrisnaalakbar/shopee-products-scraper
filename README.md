@@ -19,6 +19,15 @@ menyimpan hasil di `products/`.
 - Kode dipisah per kelompok fungsi: cURL, session, katalog, produk, storage,
   scraper, UI, dan CLI.
 
+## Status
+
+- Python 3.10+; 17 uji unit/integration lulus dengan fetcher palsu.
+- Uji tidak memanggil Shopee. Jalan nyata bergantung pada session/header dan
+  kebijakan anti-bot Shopee.
+- Aplikasi tidak memecahkan captcha dan tidak memakai proxy generik untuk
+  request berisi cookie.
+- Data produk hasil scrape adalah snapshot, bukan informasi real-time.
+
 ## Prasyarat
 
 - Python 3.10+
@@ -280,3 +289,31 @@ resume setelah kegagalan, isolasi mode uji, dan alur CLI test mode.
 - Untuk 1191 produk butuh waktu lebih lama; perkiraan tergantung jaringan,
   profil kecepatan, dan jumlah worker. Jangan menaikkan worker agresif.
 - Harga/varian/stok bisa berubah; file adalah snapshot saat scraping.
+
+## Potensi pengembangan
+
+Rekomendasi berurutan berdasarkan nilai dan biaya:
+
+| Prioritas | Usulan | Manfaat |
+|---|---|---|
+| Tinggi | Tambahkan GitHub Actions: test, compile, dan build package pada push/PR | Mencegah regresi dan masalah paket sebelum dipublikasikan |
+| Tinggi | Tambahkan `meta.json` per hasil: `schema_version`, `total_api`, jumlah item, versi tool, timestamp, dan hash sumber tanpa rahasia | Memudahkan audit, pembandingan snapshot, dan sinkronisasi |
+| Sedang | Ekspor tambahan sesuai kebutuhan: CSV, JSONL, XLSX, atau SQLite | SQLite/JSONL cocok untuk data besar dan proses lanjutan; CSV/XLSX cocok untuk spreadsheet |
+| Sedang | Konfigurasi TOML/env, batch banyak toko, dan opsi urutan/filter (`latest`, `topsales`, `price`) | Mengurangi repeated manual setup dan mendeskripsikan katalog lebih tepat |
+| Sedang | Simpan session di OS keyring/opsional enkripsi; tambahkan `--from-clipboard` dan dukungan Termux:API | Mengurangi risiko kebocoran `session.json` dan mempermudah input di Android |
+| Sedang | Kontrol runtime: ubah kecepatan, pause/lanjut, dan detail progress saat scrape | Lebih fleksibel untuk jaringan buruk atau toko besar |
+| Rendah | `ruff`, `mypy`, pre-commit, coverage, dan Dependabot | Meningkatkan konsistensi kode dan pembaruan dependensi |
+| Rendah | Dokumentasi troubleshooting, FAQ, dan screenshot/GIF asli | Membantu pengguna baru, tapi jangan membuat demo palsu |
+
+Yang belum saya sarankan sebagai prioritas: bypass captcha, proxy generik untuk
+request berisi cookie, atau GUI/APK yang berat. Kebutuhan sekarang sudah cocok
+dengan CLI/TUI. GUI/APK baru masuk kalau ada pengguna yang memang butuh interaksi
+layar, bukan hanya proses berjalan di server.
+
+## Lisensi
+
+Kode pada repo dilisensikan MIT. Lihat [LICENSE](LICENSE).
+
+Lisensi ini mencakup kode. Data produk hasil scrape dan merek Shopee/toko
+masih tunduk pada ketentuan layanan dan kebijakan Shopee/tokob. Gunakan sesuai
+aturan tersebut.
