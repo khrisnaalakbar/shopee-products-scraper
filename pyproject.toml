@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shopee-product-scraper"
+version = "1.0.0"
+description = "Resumable Shopee store product scraper with a terminal UI"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31",
+    "rich>=13",
+    "prompt_toolkit>=3.0",
+]
+
+[project.scripts]
+shopee-scraper = "shopee_scraper.cli:main"
+
+[tool.setuptools]
+packages = ["shopee_scraper"]
